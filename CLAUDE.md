@@ -74,6 +74,8 @@ Real purchases happen on Vinted, not on this site, so there's no automated check
 
 **Deployment:** `vercel.json` sets `cleanUrls: true` (so `.html` extensions are stripped — internal links use extensionless paths like `/contacto`, `/cuenta`) and `trailingSlash: false`.
 
+**Self-hosting (branch `self-hosting`, Coolify on the home server):** `Dockerfile` + `docker/server.js`, a dependency-free Node server that reproduces Vercel's behaviour for this repo (cleanUrls/trailingSlash redirects, headers, 404 texts, apex → www, and the `(req, res)` helpers for `api/*.js`). It only serves an allowlist (root `*.html`, `css/`, `js/`, `assets/` minus the LFS video pointers); `/healthz` is the health check. If you add rules to `vercel.json` (headers, redirects, rewrites) or new top-level static folders, mirror them in `docker/server.js` and run `node scripts/test-self-hosting-server.js`. The image strips the Vercel Web Analytics snippet from the HTML.
+
 **Media:** product/campaign images and the login background video are served from Cloudinary (hardcoded `res.cloudinary.com/dydqye3n1/...` URLs in HTML/`_email.js`), not from `assets/` — local files under `assets/` are largely legacy/unused source originals. Avoid re-introducing local asset paths for anything user-facing.
 
 **`docs/superpowers/`** contains dated design-spec and implementation-plan markdown for past features (account backend, mobile responsive, product page) — useful background on *why* something was built a certain way, but not necessarily in sync with the current code.
